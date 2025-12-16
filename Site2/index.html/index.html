@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский центр "Фортуна" | Главная</title>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* === ОСНОВНЫЕ ПЕРЕМЕННЫЕ И СТИЛИ === */
+        :root {
+           --primary-color: #228B22;
+    --secondary-color: #00FF00;
+    --accent-color: #3CB371;
+    --light-color: #f8f9fa;
+    --dark-color: #000000;
+    --text-color: #333;
+    --text-light: #555;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        h1 { font-size: 2.8rem; font-weight: 700; }
+        h2 { font-size: 2.2rem; margin-bottom: 2rem; position: relative; }
+        h3 { font-size: 1.6rem; }
+        h4 { font-size: 1.3rem; }
+
+        p { margin-bottom: 1.2rem; color: var(--text-light); }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #155a75;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #155a75;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* === ШАПКА САЙТА === */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .logo-text span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* === ГЛАВНАЯ СТРАНИЦА === */
+        #home-page {
+            display: block;
+        }
+
+        .hero {
+            padding-top: 120px;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .features {
+            background-color: var(--light-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2, .cta p {
+            color: white;
+        }
+
+        .cta h2:after {
+            background-color: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* === СТРАНИЦА УСЛУГ === */
+        #services-page, #doctors-page, #about-page, #contacts-page, #appointment-page {
+            display: none;
+            padding-top: 120px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 15px;
+        }
+
+        .service-category {
+            margin-bottom: 40px;
+        }
+
+        .service-category h3 {
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+            margin-bottom: 20px;
+        }
+
+        /* === СТРАНИЦА ВРАЧИ === */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doctor-img {
+            height: 300px;
+            background-color: #e9ecef;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        .doctor-specialty {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-experience {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-education {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* === СТРАНИЦА О НАС === */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .history {
+            margin-top: 60px;
+            background-color: var(--light-color);
+            padding: 50px;
+            border-radius: 10px;
+        }
+
+        /* === СТРАНИЦА КОНТАКТЫ === */
+        .contacts-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            margin-top: 5px;
+            min-width: 30px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .map-container {
+            margin-top: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        /* === СТРАНИЦА ЗАПИСЬ === */
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .appointment-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .time-slots {
+            margin-top: 30px;
+        }
+
+        .time-slots h4 {
+            margin-bottom: 15px;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .time-slot:hover, .time-slot.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* === ПОДВАЛ === */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.9rem; }
+            
+            .hero-content, .about-content, .contacts-content, .appointment-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding-top: 140px;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                pointer-events: none;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin: 5px 0;
+            }
+            
+            .history {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .service-card, .contact-form, .appointment-info, .contact-info-card {
+                padding: 20px;
+            }
+            
+            #services-page, #doctors-page, #about-page, #contacts-page, #appointment-page {
+                padding-top: 100px;
+            }
+        }
+
+        /* === УТИЛИТЫ === */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <div class="logo-text">Фортуна</div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-page="home-page">Главная</a></li>
+                <li><a href="#services" class="nav-link" data-page="services-page">Услуги</a></li>
+                <li><a href="#doctors" class="nav-link" data-page="doctors-page">Врачи</a></li>
+                <li><a href="#about" class="nav-link" data-page="about-page">О нас</a></li>
+                <li><a href="#contacts" class="nav-link" data-page="contacts-page">Контакты</a></li>
+                <li><a href="#appointment" class="nav-link" data-page="appointment-page">Запись</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Главная страница -->
+    <main>
+        <section id="home-page" class="page">
+            <div class="hero">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <h1>Медицинский центр "Фортуна"</h1>
+                        <p>Современная медицина с заботой о каждом пациенте. Мы предоставляем полный спектр медицинских услуг с использованием передовых технологий и индивидуальным подходом к лечению.</p>
+                        <div class="hero-btns">
+                            <a href="#appointment" class="btn nav-link" data-page="appointment-page">Записаться на приём</a>
+                            <a href="#services" class="btn btn-outline nav-link" data-page="services-page">Наши услуги</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://cdn.docdoc.ru/clinic/photos/0e62131c-6e09-4e3c-aba3-3045b2f51c64.jpeg" alt="Врачи медицинского центра">
+                    </div>
+                </div>
+            </div>
+
+            <section class="features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Почему выбирают нас</h2>
+                        <p>Мы предлагаем лучшее качество медицинских услуг для вашего здоровья</p>
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-user-md feature-icon"></i>
+                            <h3>Опытные врачи</h3>
+                            <p>Все наши специалисты имеют высшую квалификационную категорию и многолетний опыт работы</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <i class="fas fa-stethoscope feature-icon"></i>
+                            <h3>Современное оборудование</h3>
+                            <p>Используем новейшее диагностическое и лечебное оборудование ведущих мировых производителей</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <i class="fas fa-clock feature-icon"></i>
+                            <h3>Удобный график</h3>
+                            <p>Работаем 6 дней в неделю. <br> Пн-Пт: 8:00-19:00, Сб: 8:00-17:00, <br> Вс: выходной. <br> Возможна запись на удобное для вас время</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- Страница Услуги -->
+        <section id="services-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Наши услуги</h2>
+                    <p>Полный спектр медицинских услуг для всей семьи</p>
+                </div>
+                
+                <div class="service-category">
+                    <h3>Терапевтическое отделение</h3>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <i class="fas fa-stethoscope service-icon"></i>
+                            <h4>Консультация терапевта</h4>
+                            <p>Первичный и повторный прием терапевта, диагностика и лечение заболеваний внутренних органов</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-heart service-icon"></i>
+                            <h4>Кардиологическое обследование</h4>
+                            <p>ЭКГ, ЭхоКГ, суточное мониторирование ЭКГ и АД, консультация кардиолога</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-lungs service-icon"></i>
+                            <h4>Пульмонологическая диагностика</h4>
+                            <p>Консультация пульмонолога, спирометрия, лечение заболеваний дыхательной системы</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <h3>Диагностика</h3>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <i class="fas fa-x-ray service-icon"></i>
+                            <h4>Ультразвуковая диагностика</h4>
+                            <p>УЗИ органов брюшной полости, малого таза, щитовидной железы, суставов</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-microscope service-icon"></i>
+                            <h4>Лабораторные исследования</h4>
+                            <p>Общеклинические, биохимические, гормональные, иммунологические анализы</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-procedures service-icon"></i>
+                            <h4>Рентгенография</h4>
+                            <p>Рентген органов грудной клетки, позвоночника, суставов, конечностей</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-category">
+                    <h3>Специализированная помощь</h3>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <i class="fas fa-brain service-icon"></i>
+                            <h4>Неврология</h4>
+                            <p>Консультация невролога, лечение головных болей, болей в спине, реабилитация</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-user-md service-icon"></i>
+                            <h4>Хирургическая помощь</h4>
+                            <p>Амбулаторные операции, удаление новообразований, лечение ран и травм</p>
+                        </div>
+                        
+                        <div class="service-card">
+                            <i class="fas fa-baby service-icon"></i>
+                            <h4>Педиатрия</h4>
+                            <p>Консультация педиатра, наблюдение детей с рождения, вакцинация</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="#appointment" class="btn btn-secondary nav-link" data-page="appointment-page">Записаться на услугу</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница Врачи -->
+        <section id="doctors-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Наши врачи</h2>
+                    <p>Высококвалифицированные специалисты с многолетним опытом работы</p>
+                </div>
+                
+                <div class="doctors-grid">
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Дамаева Юлия Александровна</h3>
+                            <div class="doctor-specialty">Врач-терапевт</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 23 года</div>
+                            <div class="doctor-education">Оренбургская государственная медицинская академия, факультет «Лечебное дело» в 2002 г.</div>
+                            <p>• Заболевания верхних дыхательных путей (ларингит, фарингит) <br> • Заболевания легких (бронхит, бронхиальная астма, пневмонии) <br> • Гипертоническая болезнь <br> • Заболевания сердца (ИБС, нарушения ритма) <br> • Заболевания опорно-двигательного аппарата (остеохондроз)
+ <br> • Заболевания желудочно-кишечного тракта (гастрит, панкреатит) <br> • Заболеания почек и мочевого пузыря (пиелонефрит, цистит) <br> • Заболевания крови (анемии)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Керова Екатерина Валерьевна</h3>
+                            <div class="doctor-specialty">Врач-кардиолог</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 20 лет</div>
+                            <div class="doctor-education">Самарский государственный медицинский университет, «Педиатрия» в 2005 г.</div>
+                            <p> • Различные формы ишемической болезни сердца (нарушение кровоснабжения) <br> • Гипертоническая болезнь сердца (повышенное артериальное давление) <br> • Нарушение ритма сердца <br> • Ведение пациентов перенесших инфаркт миокарда, операции на сердце <br> • Сердечная недостаточность <br> • Вегето-сосудистая дистония <br> • Нарушения липидного обмена</p>
+                        </div>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Власова Ольга Константиновна</h3>
+                            <div class="doctor-specialty">Врач-акушер, врач-гинеколог</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 22 года</div>
+                            <div class="doctor-education">Самарский государственный медицинский университет, «Лечебное дело» в 2003 г. </div>
+                            <p> • Острые и хронические воспалительные заболевания шейки матки, матки и ее придатков <br> • Воспалительные заболевания, в том числе инфекции, передающиеся половым путем <br> • Невоспалительные заболевания женской репродуктивной системы (аденомиоз, миома матки) <br> • Нарушения менструального цикла  <br> • Консультации по контрацепции (все виды) <br> • Планирование и подготовка к беременности <br> • Консультирование беременных </p>
+                        </div>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Батищева Татьяна Викторовна</h3>
+                            <div class="doctor-specialty">Врач-офтальмолог</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 44 года</div>
+                            <div class="doctor-education">Кемеровский государственный медицинский институт, «Лечебное дело» в 1981 г.</div>
+                            <p> • Подбор очков и мягких контактных линз <br> • Комплексное лечение органа зрения, используя стёкла и современные аппараты <br> • Воспалительные заболевания глаз <br> • Глаукома <br> • Дистрофия сетчатки <br> • Близорукость <br> • Дальнозоркость <br> • Астигматизм <br> • Спазм аккомодации <br> • Амблиопия <br> • Диабетическая ретинопатия <br> • Синдром «сухого глаза» <br> • Конъюнктивит (вирусный, бактериальный, аллергический) <br> • Ячмень</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Лямичев Вениамин Григорьевич</h3>
+                            <div class="doctor-specialty">Медицинский брат по массажу</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 17 лет</div>
+                            <div class="doctor-education">Кинель-Черкасский медицинский колледж, “Сестринское дело” в 2008 г.</div>
+                            <p> • Проводит сеансы классического медицинского и спортивного массажа. Имеет уникальный опыт работы со спортивными травмами <br> • Владеет техникой массажа при заболеваниях опорно-двигательного аппарата, центральной и периферической нервной системы, в т.ч. и у детей <br> • Владеет методикой кинезиотерапии при вертеброгенной патологии <br> • Владеет методикой тейпирования <br> • Владеет техникой скульптурного массажа лица</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Долгих Юлия Александровна</h3>
+                            <div class="doctor-specialty">Врач-эндокринолог</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 15 лет</div>
+                            <div class="doctor-education">Самарский государственный медицинский университет, «Лечебный факультет» в 2010 г.</div>
+                            <p> • Заболевания щитовидной железы <br> • Ожирение <br> • Сахарный диабет, предиабет <br> • Гормональные нарушения функции надпочечников и гипофиза</p>
+                        </div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <div class="doctor-img" style="background-image: url('https://d3uscstcbhvk7k.cloudfront.net/static/8977cd7431cc292a3fdc.png');"></div>
+                        <div class="doctor-info">
+                            <h3>Лакутин Роман Сергеевич</h3>
+                            <div class="doctor-specialty">Врач-отоларинголог I категории</div>
+                            <div class="doctor-experience">Общий медицинский стаж работы: 19 лет</div>
+                            <div class="doctor-education">Самарский государственный медицинский университет, «Лечебное дело» в 2007 г. </div>
+                            <p> • Заболевания носа и околоносовых пазух (риниты, синуситы, искривление перегородки носа, полипоз носа) <br> • Заболевания наружного и среднего уха (острые и хронические отиты) <br> • Заболевания внутреннего уха (нарушение слуха и равновесия) <br> • Заболевания глотки и гортани (фарингиты, хронический тонзиллит, аденоидит, ларингит). </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="#appointment" class="btn btn-secondary nav-link" data-page="appointment-page">Записаться к врачу</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница О нас -->
+        <section id="about-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>О нашем медицинском центре</h2>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Медицинский центр "Фортуна"</h3>
+                        <p>Медицинский центр «Фортуна» является многопрофильным лечебно-диагностическим центром. Он располагает квалифицированным штатом врачей и современным специализированным оборудованием. Благодаря высокой профессиональной подготовке врачей медицинского центра и современному уровню управления, уже 19 лет ООО «Фортуна» имеет прочную репутацию лидирующего учреждения Самары и Самарской области в сфере частной медицины.</p>
+                        <p>До 2004 года Красноглинский район г.о. Самара не располагал ни одним частным лечебно-диагностическим центром. Мы стали первыми! Открывшись, медицинский центр предложил пациентам целый спектр услуг в области диагностики и лечения.</p>
+                        <p>В ООО «Фортуна» работают 55 медицинских работников, из них — 32 врача. Мы гордимся своими врачами! Это опытные высококвалифицированные специалисты, работающие в центре на постоянной основе. В компании предусмотрено регулярное повышение квалификации врачебного и медсестринского персонала. За 2019 год мы приняли более 50000 пациентов — нам доверяют!</p>
+                        <p>ООО «Фортуна» оснащено современным медицинским оборудованием, что позволяет с высокой точностью проводить обследования и осуществлять диагностику заболеваний. Уютный интерьер, отсутствие очередей, гостеприимный сервис — это забота о вашем комфорте.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1516549655669-df5626d117d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Интерьер медицинского центра">
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">19</div>
+                        <div class="stat-text">Лет успешной работы</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">39</div>
+                        <div class="stat-text">Высококвалифицированных врачей</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">100</div>
+                        <div class="stat-text">Видов медицинских услуг</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-text">Довольных пациентов</div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница Контакты -->
+        <section id="contacts-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Контакты</h2>
+                    <p>Свяжитесь с нами удобным для вас способом</p>
+                </div>
+                
+                <div class="contacts-content">
+                    <div class="contact-info-card">
+                        <h3>Контактная информация</h3>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <div>
+                                <h4>Адрес</h4>
+                                <p>г. Самара, п. Мехзавод, квр. 2, д. 16</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <div>
+                                <h4>Режим работы</h4>
+                                <p>Пн-Пт: 8:00-19:00 <br> Сб: 8:00-17:00 <br> Вс: выходной</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <div>
+                                <h4>Телефон (Мехзавод)</h4>
+                                <p>+7 (846) 212-56-53 <br> +7 (846) 212-56-48</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>mail@fortuna-mc.ru</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="contact-form">
+                        <h3>Обратная связь</h3>
+                        <p>Задайте вопрос или оставьте отзыв о нашей работе</p>
+                        
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contact-name">Ваше имя *</label>
+                                <input type="text" id="contact-name" class="form-control" placeholder="Иванов Иван" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-phone">Телефон</label>
+                                <input type="tel" id="contact-phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="example@mail.ru" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-subject">Тема сообщения</label>
+                                <select id="contact-subject" class="form-control">
+                                    <option value="">Выберите тему</option>
+                                    <option value="question">Вопрос о услугах</option>
+                                    <option value="feedback">Отзыв о работе</option>
+                                    <option value="suggestion">Предложение о сотрудничестве</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-message">Сообщение *</label>
+                                <textarea id="contact-message" class="form-control" placeholder="Ваше сообщение..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-secondary" style="width: 100%;">Отправить сообщение</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+    <!-- Контейнер для карты с конкретным ID -->
+    <div id="yandex-map" style="width: 100%; height: 400px; border-radius: 10px;"></div>
+    
+    </div>
+</div>
+        </section>
+
+<!-- Страница Запись -->
+<section id="appointment-page" class="page">
+    <div class="container">
+        <div class="section-header">
+            <h2>Запись на приём</h2>
+            <p>Заполните форму для записи на приём к специалисту</p>
+        </div>
+        
+        <div class="appointment-container">
+            <!-- Левая колонка - Форма -->
+            <div class="contact-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="appointment-name">ФИО *</label>
+                        <input type="text" id="appointment-name" class="form-control" placeholder="Иванов Иван Иванович" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-phone">Телефон *</label>
+                        <input type="tel" id="appointment-phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-email">Email</label>
+                        <input type="email" id="appointment-email" class="form-control" placeholder="example@mail.ru">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-doctor">Выбор врача</label>
+                        <select id="appointment-doctor" class="form-control">
+                            <option value="">Любой доступный врач</option>
+                            <option value="Иванова А.П.">Иванова А.П. (терапевт, кардиолог)</option>
+                            <option value="Смирнов Д.В.">Смирнов Д.В. (невролог)</option>
+                            <option value="Козлова Е.С.">Козлова Е.С. (педиатр)</option>
+                            <option value="Петров А.И.">Петров А.И. (хирург)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-service">Услуга</label>
+                        <select id="appointment-service" class="form-control">
+                            <option value="">Выберите услугу</option>
+                            <option value="Консультация терапевта">Консультация терапевта</option>
+                            <option value="Кардиологическое обследование">Кардиологическое обследование</option>
+                            <option value="Консультация невролога">Консультация невролога</option>
+                            <option value="УЗИ диагностика">УЗИ диагностика</option>
+                            <option value="Лабораторные исследования">Лабораторные исследования</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-date">Дата приёма *</label>
+                        <input type="date" id="appointment-date" class="form-control" required>
+                    </div>
+                    
+                    <div class="time-slots">
+                        <h4>Выберите время *</h4>
+                        <div class="slots-grid" id="timeSlots">
+                            <div class="time-slot">09:00</div>
+                            <div class="time-slot">10:00</div>
+                            <div class="time-slot">11:00</div>
+                            <div class="time-slot">12:00</div>
+                            <div class="time-slot">14:00</div>
+                            <div class="time-slot">15:00</div>
+                            <div class="time-slot">16:00</div>
+                            <div class="time-slot">17:00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment-comment">Комментарий</label>
+                        <textarea id="appointment-comment" class="form-control" placeholder="Опишите вашу проблему или пожелания..." rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-calendar-check mr-2"></i> Записаться на приём
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Правая колонка - Информация -->
+            <div class="appointment-info">
+                <h3>Информация о записи</h3>
+                <p>После заполнения формы запись будет сохранена в нашей базе данных.</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-database info-icon"></i>
+                    <div>
+                        <h4>База данных</h4>
+                        <p>Все записи сохраняются в защищенную базу данных</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-bell info-icon"></i>
+                    <div>
+                        <h4>Уведомления</h4>
+                        <p>Наш администратор увидит вашу запись сразу после отправки</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-history info-icon"></i>
+                    <div>
+                        <h4>История записей</h4>
+                        <p>Все ваши обращения сохраняются для дальнейшего наблюдения</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone-alt info-icon"></i>
+                    <div>
+                        <h4>Подтверждение</h4>
+                        <p>Мы свяжемся с вами для подтверждения записи</p>
+                    </div>
+                </div>
+                
+                <!-- Кнопка для просмотра записей (только для разработки) -->
+                <button id="viewRecordsBtn" class="btn btn-outline" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-eye mr-2"></i> Просмотреть записи
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Медицинский центр "Фортуна"</h3>
+                    <p>Современная медицина с заботой о каждом пациенте. Мы предоставляем полный спектр медицинских услуг с 2004 года.</p>
+                    <div class="social-links mt-2">
+                        <a href="https://vk.com/mcfortuna" class="btn btn-outline" style="padding: 8px 15px; margin-right: 10px;"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" class="nav-link" data-page="home-page">Главная</a></li>
+                        <li><a href="#services" class="nav-link" data-page="services-page">Услуги</a></li>
+                        <li><a href="#doctors" class="nav-link" data-page="doctors-page">Врачи</a></li>
+                        <li><a href="#about" class="nav-link" data-page="about-page">О нас</a></li>
+                        <li><a href="#contacts" class="nav-link" data-page="contacts-page">Контакты</a></li>
+                        <li><a href="#appointment" class="nav-link" data-page="appointment-page">Запись на приём</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> г. Самара, п. Мехзавод, квр. 2, д.16</li>
+                        <li><i class="fas fa-phone"></i> +7 (846) 212-56-53</li>
+                        <li><i class="fas fa-envelope"></i> mail@fortuna-mc.ru</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 8:00-19:00, Сб: 8:00-17:00, Вс: выходной</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Медицинский центр "Фортуна". Все права защищены. Лицензия № ПОЗПД-01-17 от 30.06.2017</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === ОСНОВНОЙ СКРИПТ ДЛЯ РАБОТЫ САЙТА ===
+        
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Навигация по страницам
+        const pages = document.querySelectorAll('.page');
+        const navLinksList = document.querySelectorAll('.nav-link');
+        
+        function showPage(pageId) {
+            // Скрываем все страницы
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Показываем выбранную страницу
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.style.display = 'block';
+            }
+            
+            // Обновляем активную ссылку в меню
+            navLinksList.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Закрываем мобильное меню
+            if (window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Прокручиваем к началу страницы
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Сохраняем текущую страницу в URL
+            const pageName = pageId.replace('-page', '');
+            window.history.pushState({}, '', `#${pageName}`);
+        }
+        
+        // Обработка кликов по навигационным ссылкам
+        navLinksList.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+        // Проверка хэша в URL при загрузке страницы
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            const pageId = `${hash}-page`;
+            
+            // Проверяем, существует ли такая страница
+            if (document.getElementById(pageId)) {
+                showPage(pageId);
+            } else {
+                showPage('home-page');
+            }
+        });
+        
+    
+    function initMap() {
+        // Координаты твоего центра (Москва, пример)
+        // ЗАМЕНИ ЭТИ ЦИФРЫ на координаты твоего города!
+        var center = [53.302155, 50.283863];
+        
+        var myMap = new ymaps.Map("yandex-map", {
+            center: center,
+            zoom: 16
+        });
+        
+        var myPlacemark = new ymaps.Placemark(center, {
+            hintContent: 'Медицинский центр "Фортуна"',
+            balloonContent: 'г. Самара, п. Мехзавод, квр. 2, д. 16"'
+        });
+        
+        myMap.geoObjects.add(myPlacemark);
+    }
+    </script>
+</body>
+</html>
